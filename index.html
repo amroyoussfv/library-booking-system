@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفّ | مكتبة وحجز كتب</title>
+<meta name="description" content="تصفّح الكتب، احجز نسختك، ورجّعها بوقتها.">
+<meta property="og:title" content="رفّ | مكتبة وحجز كتب">
+<meta property="og:description" content="تصفّح الكتب، احجز نسختك، ورجّعها بوقتها.">
+<meta property="og:image" content="https://amroyoussfv.github.io/library-booking-system/assets/home.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/home.js" blocking="render"></script>
+</head>
+<body>
+<main>
+<div class="wall">
+  <div class="wall-text"><h1>اسحب كتاب من الرف</h1><p>عنا <span id="total"></span>. مرّ على الرف، افتح الكتاب اللي بيعجبك، واحجز نسختك.</p></div>
+  <div class="shelf" id="shelf"></div>
+</div>
+<div class="plank"></div>
+<div class="band"><div class="in-w">
+  <div class="head-row"><h2>كل الكتب</h2><span class="muted" id="count" aria-live="polite"></span></div>
+  <div class="tools">
+    <div class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 21 21"/></svg><input type="search" id="q" placeholder="دوّر على كتاب أو كاتب" aria-label="بحث"></div>
+    <select id="sort" aria-label="الترتيب"><option value="shelf">ترتيب الرف</option><option value="popular">الأكثر حجزًا</option><option value="title">حسب الحروف</option><option value="short">الأقصر أولًا</option></select>
+    <label class="check"><input type="checkbox" id="only">المتوفر بس</label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
+  <ul class="grid" id="grid"></ul>
+  <div class="empty" id="none" hidden><h3>ما لقينا كتاب بهذا الوصف</h3><p>جرّب كلمة أقصر، أو شيل الفلاتر.</p><button class="btn" id="clear">شيل الفلاتر</button></div>
+</div></div>
+</main>
+<noscript><p class="band">الموقع بيحتاج JavaScript حتى يشتغل.</p></noscript>
+</body>
+</html>
