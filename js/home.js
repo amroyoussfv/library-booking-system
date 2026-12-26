@@ -4,7 +4,7 @@ import { $, $$, chrome, card, bookURL, coverSVG, esc, count } from './ui.js';
 
 chrome('home');
 
-/* ---------- الرف: كل كعب كتاب بينفتح على غلافه ---------- */
+/* ---------- الرف: ينفتح كعب كل كتاب على غلافه ---------- */
 const shelf = $('#shelf');
 function drawShelf() {
   const list = S.books().slice(0, 26);
@@ -20,7 +20,7 @@ const sizeCovers = () => $$('.spine', shelf).forEach(s => s.style.setProperty('-
 const open = el => { if (el) $$('.spine', shelf).forEach(s => s.classList.toggle('open', s === el)); };
 shelf.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') open(e.target.closest('.spine')); });
 shelf.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) open(e.target.closest('.spine')); });
-// على التلفون: أول لمسة بتسحب الكتاب، والثانية بتفتح صفحته
+// على الهاتف: اللمسة الأولى تسحب الكتاب، والثانية تفتح صفحته
 let touch = false;
 shelf.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
 shelf.addEventListener('click', e => {
@@ -47,7 +47,7 @@ function drawGrid() {
   const list = S.books()
     .filter(b => (!cat || b.cat === cat) && (!only.checked || S.free(b.id) > 0) && words.every(w => norm(`${b.title} ${b.author} ${b.cat}`).includes(w)))
     .sort(SORTS[sort.value]);
-  $('#count').textContent = list.length ? count(list.length, 'كتاب', 'كتابين', 'كتب') : '';
+  $('#count').textContent = list.length ? count(list.length, 'كتاب', 'كتابان', 'كتب', 'كتابًا') : '';
   $('#grid').innerHTML = list.map(card).join('');
   $('#none').hidden = list.length > 0;
 }
@@ -64,7 +64,7 @@ $('#chips').addEventListener('click', e => {
 [q, sort, only].forEach(el => el.addEventListener('input', drawGrid));
 $('#clear').addEventListener('click', () => { q.value = ''; only.checked = false; cat = ''; drawChips(); drawGrid(); q.focus(); });
 
-$('#total').textContent = count(S.books().length, 'كتاب', 'كتابين', 'كتب');
+$('#total').textContent = count(S.books().length, 'كتاب', 'كتابان', 'كتب', 'كتابًا');
 drawShelf();
 drawChips();
 drawGrid();

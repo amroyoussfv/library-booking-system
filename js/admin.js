@@ -15,16 +15,16 @@ let filter = 'all';
 function draw() {
   const act = S.active(), late = act.filter(S.isLate), bs = S.books();
   const stat = (n, label, alert) => `<div${alert ? ' class="alert"' : ''}><b>${n}</b>${label}</div>`;
-  $('#stats').innerHTML = stat(bs.length, 'كتاب بالمكتبة') + stat(bs.reduce((s, b) => s + S.free(b.id), 0), 'نسخة على الرف') + stat(act.length, 'حجز شغّال') + stat(late.length, 'متأخر عن موعده', late.length > 0);
+  $('#stats').innerHTML = stat(bs.length, 'كتاب في المكتبة') + stat(bs.reduce((s, b) => s + S.free(b.id), 0), 'نسخة على الرف') + stat(act.length, 'حجز نشط') + stat(late.length, 'حجز متأخر', late.length > 0);
 
   const list = act.filter(l => filter === 'all' || (filter === 'late' ? S.isLate(l) : l.mine)).sort((a, b) => a.due.localeCompare(b.due));
   $$('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
-  $('#loans').innerHTML = list.length ? `<table><thead><tr><th>الكتاب</th><th>الاسم</th><th>موعد الإرجاع</th><th>الوضع</th><th><span hidden>إجراء</span></th></tr></thead><tbody>${list.map(l => `<tr><td><a href="${bookURL(l.bookId)}">${esc(S.titleOf(l.bookId))}</a></td><td data-l="الاسم">${esc(l.name)}${l.mine ? ' (أنت)' : ''}</td><td data-l="الموعد">${S.fmt(l.due)}</td><td data-l="الوضع"><span class="${S.isLate(l) ? 'late-t' : ''}">${dueText(l)}</span></td><td><button class="btn ghost mini" data-return="${l.id}">${S.upcoming(l) ? 'ألغِ' : 'سجّل إرجاع'}</button></td></tr>`).join('')}</tbody></table>` : '<p class="empty">ما في حجوزات بهذا الفلتر.</p>';
+  $('#loans').innerHTML = list.length ? `<table><thead><tr><th>الكتاب</th><th>الاسم</th><th>موعد الإرجاع</th><th>الوضع</th><th><span hidden>إجراء</span></th></tr></thead><tbody>${list.map(l => `<tr><td><a href="${bookURL(l.bookId)}">${esc(S.titleOf(l.bookId))}</a></td><td data-l="الاسم">${esc(l.name)}${l.mine ? ' (أنت)' : ''}</td><td data-l="الموعد">${S.fmt(l.due)}</td><td data-l="الوضع"><span class="${S.isLate(l) ? 'late-t' : ''}">${dueText(l)}</span></td><td><button class="btn ghost mini" data-return="${l.id}">${S.upcoming(l) ? 'إلغاء' : 'تسجيل الإرجاع'}</button></td></tr>`).join('')}</tbody></table>` : '<p class="empty">لا توجد حجوزات ضمن هذا التصنيف.</p>';
 
   const q = S.queue();
-  $('#queue').innerHTML = q.length ? `<table><thead><tr><th>الكتاب</th><th>الاسم</th><th>الدور</th><th><span hidden>إجراء</span></th></tr></thead><tbody>${q.map(x => `<tr><td><a href="${bookURL(x.bookId)}">${esc(S.titleOf(x.bookId))}</a></td><td data-l="الاسم">${esc(x.name)}${x.mine ? ' (أنت)' : ''}</td><td data-l="الدور">${S.queue(x.bookId).indexOf(x) + 1}</td><td><button class="btn ghost mini" data-leave="${x.id}">شيل من الدور</button></td></tr>`).join('')}</tbody></table>` : '<p class="empty">ما حدا ناطر كتاب.</p>';
+  $('#queue').innerHTML = q.length ? `<table><thead><tr><th>الكتاب</th><th>الاسم</th><th>الترتيب</th><th><span hidden>إجراء</span></th></tr></thead><tbody>${q.map(x => `<tr><td><a href="${bookURL(x.bookId)}">${esc(S.titleOf(x.bookId))}</a></td><td data-l="الاسم">${esc(x.name)}${x.mine ? ' (أنت)' : ''}</td><td data-l="الترتيب">${S.queue(x.bookId).indexOf(x) + 1}</td><td><button class="btn ghost mini" data-leave="${x.id}">إزالة من القائمة</button></td></tr>`).join('')}</tbody></table>` : '<p class="empty">لا يوجد أحد في قائمة الانتظار.</p>';
 
-  $('#books').innerHTML = `<table><thead><tr><th>الكتاب</th><th>الكاتب</th><th>الرف</th><th>على الرف</th><th>عدد النسخ</th><th><span hidden>إجراء</span></th></tr></thead><tbody>${bs.map(b => `<tr><td><a href="${bookURL(b.id)}">${esc(b.title)}</a></td><td data-l="الكاتب">${esc(b.author)}</td><td data-l="الرف">${esc(b.shelf)}</td><td data-l="على الرف">${S.free(b.id)}</td><td data-l="النسخ"><span class="step"><button data-copies="${esc(b.id)}" data-d="1" aria-label="زيد نسخة من ${esc(b.title)}">+</button><b>${b.copies}</b><button data-copies="${esc(b.id)}" data-d="-1" aria-label="نقّص نسخة من ${esc(b.title)}">−</button></span></td><td><button class="btn ghost mini" data-remove="${esc(b.id)}">احذف</button></td></tr>`).join('')}</tbody></table>`;
+  $('#books').innerHTML = `<table><thead><tr><th>الكتاب</th><th>الكاتب</th><th>الرف</th><th>على الرف</th><th>عدد النسخ</th><th><span hidden>إجراء</span></th></tr></thead><tbody>${bs.map(b => `<tr><td><a href="${bookURL(b.id)}">${esc(b.title)}</a></td><td data-l="الكاتب">${esc(b.author)}</td><td data-l="الرف">${esc(b.shelf)}</td><td data-l="على الرف">${S.free(b.id)}</td><td data-l="النسخ"><span class="step"><button data-copies="${esc(b.id)}" data-d="1" aria-label="زيادة نسخة من ${esc(b.title)}">+</button><b>${b.copies}</b><button data-copies="${esc(b.id)}" data-d="-1" aria-label="إنقاص نسخة من ${esc(b.title)}">−</button></span></td><td><button class="btn ghost mini" data-remove="${esc(b.id)}">حذف</button></td></tr>`).join('')}</tbody></table>`;
 }
 
 document.addEventListener('click', e => {
@@ -33,15 +33,15 @@ document.addEventListener('click', e => {
   const { copies, d, remove, f } = el.dataset;
   if (f) { filter = f; draw(); }
   if (copies) {
-    if (!S.setCopies(copies, S.book(copies).copies + +d)) toast('ما بينقص أكثر: النسخ الباقية محجوزة أو هي آخر نسخة.');
+    if (!S.setCopies(copies, S.book(copies).copies + +d)) toast('لا يمكن الإنقاص أكثر: النسخ المتبقية محجوزة أو أنها آخر نسخة.');
     $$('[data-copies]').find(x => x.dataset.copies === copies && x.dataset.d === d)?.focus();
   }
   if (remove) {
     const b = S.book(remove);
-    if (S.active().some(l => l.bookId === remove)) return toast(`«${b.title}» محجوز هلق. سجّل إرجاعه أول.`);
-    confirmBox('حذف كتاب', `«${b.title}» رح ينشال من المكتبة ومن قائمة الانتظار.`, 'احذف الكتاب', () => { S.removeBook(remove); toast(`انحذف «${b.title}».`); });
+    if (S.active().some(l => l.bookId === remove)) return toast(`«${b.title}» محجوز حاليًا. يجب تسجيل إرجاعه أولًا.`);
+    confirmBox('حذف كتاب', `«${b.title}» سيُزال من المكتبة ومن قائمة الانتظار.`, 'حذف الكتاب', () => { S.removeBook(remove); toast(`تم حذف «${b.title}».`); });
   }
-  if (el.id === 'reset') confirmBox('رجوع للبداية', 'كل حجوزاتك وتعديلاتك على هذا المتصفح رح تنمسح، وبترجع البيانات التجريبية.', 'امسح ورجّع', () => { S.reset(); toast('رجعت المكتبة مثل أول مرة.'); });
+  if (el.id === 'reset') confirmBox('استعادة البيانات الأولية', 'ستُحذف جميع حجوزاتك وتعديلاتك على هذا المتصفح، وتعود البيانات التجريبية.', 'حذف واستعادة', () => { S.reset(); toast('تمت استعادة البيانات الأولية.'); });
 });
 
 /* ---------- إضافة كتاب مع معاينة حية للغلاف ---------- */
@@ -58,12 +58,12 @@ form.addEventListener('input', preview);
 form.addEventListener('submit', e => {
   e.preventDefault();
   const b = read();
-  if (!b.title || !b.author || !b.desc) { $('.err', form).textContent = 'العنوان والكاتب والنبذة لازم يكونوا معبّايين.'; return; }
+  if (!b.title || !b.author || !b.desc) { $('.err', form).textContent = 'يُرجى تعبئة العنوان والكاتب والنبذة.'; return; }
   $('.err', form).textContent = '';
   S.addBook(b);
   form.reset();
   preview();
-  toast(`انضاف «${b.title}» على الرف.`);
+  toast(`تمت إضافة «${b.title}» إلى الرف.`);
 });
 
 S.subscribe(draw);

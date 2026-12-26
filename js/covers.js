@@ -1,4 +1,4 @@
-// رسومات الأغلفة: كل كتاب له رسمة SVG خاصة فيه (مساحة 200×300).
+// رسومات الأغلفة: كل كتاب له رسمة SVG خاصة به (مساحة 200×300).
 export const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const CREAM = '#fff3d6';
@@ -90,7 +90,7 @@ const ART = {
   star: ([bg, , a, b]) => star8(100, 212, 54, a) + star8(100, 212, 38, bg) + star8(100, 212, 25, b) + `<circle cx="100" cy="212" r="12" fill="${bg}"/>`,
 };
 
-// عنوان كتاب مضاف من الإدارة: بنقسمه على سطرين أو ثلاثة
+// عنوان كتاب مضاف من الإدارة: يُقسم على سطرين أو ثلاثة
 const autoLines = title => {
   const out = [''];
   for (const word of title.trim().split(/\s+/)) {

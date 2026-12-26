@@ -1,4 +1,4 @@
-// قوانين المكتبة وبياناتها. كل شي محفوظ بمتصفح الزائر (localStorage).
+// قوانين المكتبة وبياناتها. كل شيء محفوظ في متصفح الزائر (localStorage).
 import { BOOKS } from './data.js';
 
 const KEY = 'raff-library-v1';
@@ -16,7 +16,7 @@ export const fmt = s => parse(s).toLocaleDateString('ar-JO-u-nu-latn-ca-gregory'
 /* ---------- الحالة ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
-// إعارات تجريبية حتى يبين النظام شغّال من أول زيارة
+// إعارات تجريبية لعرض النظام في حالة عمل منذ الزيارة الأولى
 function seed() {
   const t = today();
   const past = (bookId, name, from, len, back) => ({ id: uid(), bookId, name, mine: false, start: addDays(t, from), due: addDays(t, from + len), returned: back == null ? null : addDays(t, back), renewals: 0 });
@@ -40,20 +40,20 @@ function load() {
   if (saved && Array.isArray(saved.loans)) state = saved;
   else if (!state) { state = seed(); save(); }
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* بنكمل بالذاكرة */ } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* نتابع باستخدام الذاكرة */ } }
 
 const subs = new Set();
 const notify = () => subs.forEach(f => f());
 const commit = () => { save(); notify(); };
 export const subscribe = f => { subs.add(f); };
 load();
-// تحديث فوري لو تغيّر شي بتبويب ثاني أو رجعنا بزر الرجوع
+// تحديث فوري عند التغيير في تبويب آخر أو العودة بزر الرجوع
 addEventListener('storage', e => { if (e.key === KEY || e.key === null) { load(); notify(); } });
 addEventListener('pageshow', e => { if (e.persisted) { load(); notify(); } });
 
 /* ---------- قراءة ---------- */
 export const books = () => [...BOOKS, ...state.added].filter(b => !state.removed.includes(b.id)).map(b => ({ ...b, copies: state.copies[b.id] ?? b.copies }));
-// كتاب محذوف بيضل إله اسم بالسجل القديم
+// يبقى اسم الكتاب المحذوف في السجل القديم
 const all = id => [...BOOKS, ...state.added].find(b => b.id === id);
 export const book = id => books().find(b => b.id === id);
 export const titleOf = id => all(id)?.title ?? 'كتاب محذوف';
@@ -75,11 +75,11 @@ export const upcoming = l => !l.returned && l.start > today();
 /* ---------- الحجز والإرجاع ---------- */
 export function reserve({ bookId, name, start, days }) {
   name = name.trim();
-  if (!name) return { error: 'اكتب اسمك حتى نحجز باسمك.' };
-  if (!start || start < today()) return { error: 'اختر يوم استلام من اليوم وطالع.' };
+  if (!name) return { error: 'يُرجى كتابة الاسم لإتمام الحجز.' };
+  if (!start || start < today()) return { error: 'يُرجى اختيار يوم استلام يبدأ من اليوم أو بعده.' };
   if (myLoan(bookId)) return { error: 'هذا الكتاب محجوز باسمك من قبل.' };
-  if (myActive().length >= MAX_ACTIVE) return { error: `وصلت للحد الأعلى: ${MAX_ACTIVE} كتب. رجّع كتاب حتى تحجز غيره.` };
-  if (!free(bookId)) return { error: 'انحجزت آخر نسخة. سكّر النافذة وانضم لقائمة الانتظار.' };
+  if (myActive().length >= MAX_ACTIVE) return { error: `بلغت الحد الأعلى: ${MAX_ACTIVE} كتب. يُرجى إرجاع كتاب قبل حجز غيره.` };
+  if (!free(bookId)) return { error: 'حُجزت آخر نسخة. أغلق النافذة وانضم إلى قائمة الانتظار.' };
   const l = { id: uid(), bookId, name, mine: true, start, due: addDays(start, days), returned: null, renewals: 0 };
   state.name = name;
   state.loans.push(l);
@@ -90,7 +90,7 @@ export function reserve({ bookId, name, start, days }) {
 
 export function joinQueue({ bookId, name, days }) {
   name = name.trim();
-  if (!name) return { error: 'اكتب اسمك حتى نحطك بالدور.' };
+  if (!name) return { error: 'يُرجى كتابة الاسم لإضافتك إلى القائمة.' };
   if (myQueue(bookId) || myLoan(bookId)) return { error: 'اسمك موجود من قبل.' };
   state.name = name;
   state.queue.push({ id: uid(), bookId, name, mine: true, days });
@@ -100,7 +100,7 @@ export function joinQueue({ bookId, name, days }) {
 }
 export function leaveQueue(id) { state.queue = state.queue.filter(q => q.id !== id); commit(); }
 
-// أول شخص بالدور بياخذ النسخة لحاله أول ما ترجع
+// تُحجز النسخة المُعادة تلقائيًا لأول شخص في قائمة الانتظار
 function serveQueue(bookId) {
   let first = null;
   while (free(bookId) > 0) {
@@ -124,12 +124,12 @@ export function giveBack(id, stars) {
   return { next };
 }
 
-// بيرجع سبب المنع، أو نص فاضي لو التمديد مسموح
+// يعيد سبب المنع، أو نصًا فارغًا إذا كان التمديد مسموحًا
 export function renewBlock(l) {
-  if (upcoming(l)) return 'فيك تمدّد بعد الاستلام';
-  if (isLate(l)) return 'متأخر، ما بينمد';
-  if (l.renewals >= MAX_RENEW) return 'مدّدته مرتين، هذا الحد الأعلى';
-  if (queue(l.bookId).length) return 'في حدا ناطره، ما بينمد';
+  if (upcoming(l)) return 'التمديد متاح بعد الاستلام';
+  if (isLate(l)) return 'الكتاب متأخر ولا يمكن تمديده';
+  if (l.renewals >= MAX_RENEW) return 'تم التمديد مرتين، وهو الحد الأعلى';
+  if (queue(l.bookId).length) return 'لا يمكن التمديد لوجود قائمة انتظار';
   return '';
 }
 export function renew(id) {

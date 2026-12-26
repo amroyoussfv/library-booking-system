@@ -19,23 +19,23 @@
 <main>
 <div class="page-head band"><div class="in-w"><h1>إدارة المكتبة</h1><div class="stats" id="stats"></div></div></div>
 <div class="band"><div class="in-w">
-  <section><div class="head-row"><h2>الحجوزات</h2><div class="chips" id="filters" style="margin:0" role="group" aria-label="فلتر الحجوزات"><button data-f="all">الكل</button><button data-f="late">المتأخر</button><button data-f="mine">حجوزاتي</button></div></div><div class="table" id="loans"></div></section>
+  <section><div class="head-row"><h2>الحجوزات</h2><div class="chips" id="filters" style="margin:0" role="group" aria-label="تصفية الحجوزات"><button data-f="all">الكل</button><button data-f="late">المتأخر</button><button data-f="mine">حجوزاتي</button></div></div><div class="table" id="loans"></div></section>
   <section><h2>قائمة الانتظار</h2><div class="table" id="queue"></div></section>
-  <section><h2>ضيف كتاب</h2>
+  <section><h2>إضافة كتاب</h2>
     <div class="add"><div class="cover" id="preview"></div>
     <form class="form" id="add" novalidate>
       <label class="field">العنوان<input id="title" name="title" maxlength="40" required></label><label class="field">الكاتب<input id="author" name="author" maxlength="40" required></label>
       <label class="field">القسم<select id="cat" name="cat"></select></label><label class="field">السنة<input id="year" name="year" maxlength="20"></label>
       <label class="field">عدد الصفحات<input id="pages" name="pages" type="number" min="1" value="200"></label><label class="field">عدد النسخ<input id="copies" name="copies" type="number" min="1" max="50" value="2"></label>
-      <label class="field">رقم الرف<input id="shelf" name="shelf" maxlength="8" placeholder="مثلًا ر-13"></label><label class="field">رسمة الغلاف<select id="motif" name="motif"></select></label>
+      <label class="field">رقم الرف<input id="shelf" name="shelf" maxlength="8" placeholder="مثال: ر-13"></label><label class="field">رسمة الغلاف<select id="motif" name="motif"></select></label>
       <fieldset class="wide"><legend>لون الغلاف</legend><div class="swatches" id="colors"></div></fieldset>
       <label class="field wide">نبذة عن الكتاب<textarea id="desc" name="desc" rows="4" maxlength="900" required></textarea></label>
-      <p class="err wide" role="alert"></p><div class="wide"><button class="btn">ضيفه على الرف</button></div>
+      <p class="err wide" role="alert"></p><div class="wide"><button class="btn">إضافة إلى الرف</button></div>
     </form></div></section>
-  <section><h2>كل الكتب</h2><div class="table" id="books"></div></section>
-  <section class="head-row"><p class="muted">بدك تجرّب من الصفر؟ فيك ترجّع البيانات التجريبية.</p><button class="btn ghost" id="reset">رجّع البيانات للبداية</button></section>
+  <section><h2>جميع الكتب</h2><div class="table" id="books"></div></section>
+  <section class="head-row"><p class="muted">يمكنك استعادة البيانات التجريبية والبدء من جديد.</p><button class="btn ghost" id="reset">استعادة البيانات الأولية</button></section>
 </div></div>
 </main>
-<noscript><p class="band">الموقع بيحتاج JavaScript حتى يشتغل.</p></noscript>
+<noscript><p class="band">يحتاج الموقع إلى تفعيل JavaScript ليعمل.</p></noscript>
 </body>
 </html>
